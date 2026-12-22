@@ -7,6 +7,32 @@ a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;curs
 .poster{z-index:-2;background:url('/art/facade.jpg') center 53%/cover no-repeat;filter:grayscale(1) sepia(.13) contrast(.95);transition:opacity .3s}
 .world{z-index:-1;filter:grayscale(1) sepia(.10);opacity:0;transition:opacity .34s}
 .world canvas{display:block;width:100%;height:100%;touch-action:none}
+.studio-loader{
+  position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;
+  color:#2d3045;background:radial-gradient(ellipse at center,#fcf9f0,#ede7db);
+  pointer-events:none;transition:opacity .38s,visibility .38s;
+  animation:loader-timeout .38s 4s both;
+}
+.studio-loader p{font:400 clamp(34px,6vw,62px)/1 Georgia,serif;letter-spacing:-.05em}
+.studio-loader span{margin-top:12px;color:#605c65;font-size:13px}
+.loader-door{
+  display:flex;gap:3px;width:60px;height:79px;margin-bottom:26px;padding:4px 4px 0;
+  border:1px solid;border-radius:29px 29px 1px 1px;position:relative;
+  clip-path:inset(0);animation:draw-door .55s ease-out both;
+}
+.loader-door::after{content:"";position:absolute;bottom:0;left:3px;right:3px;border-bottom:1px solid}
+.loader-door i{
+  position:relative;flex:1;border:1px solid;border-radius:24px 0 0 0;
+  background:repeating-linear-gradient(90deg,transparent 0 5px,#4c47531a 5px 6px);
+}
+.loader-door i+i{border-radius:0 24px 0 0}
+.loader-door i::after{content:"";position:absolute;top:54%;right:3px;width:3px;height:3px;border-radius:50%;background:currentColor}
+.loader-door i+i::after{left:3px;right:auto}
+.conservatory[data-loading="done"] .studio-loader,.conservatory:focus-within .studio-loader,
+.skip:focus+main .studio-loader{animation:none;opacity:0;visibility:hidden}
+@keyframes draw-door{from{clip-path:inset(0 100% 0 0)}}
+@keyframes loader-timeout{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.studio-loader{display:none}}
 .conservatory[data-render="3d"] .world{opacity:1}.conservatory[data-render="3d"] .poster{opacity:0}
 .entry{position:absolute;bottom:clamp(23px,6vh,62px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 26px)}
 .entry a,.room-notes button,.room-notes a{display:inline-block;white-space:nowrap;text-decoration:none;background:#31334a;color:#fffaf1;border:1px solid #31334a;border-radius:7px;padding:10px 12px;font-size:13px;font-weight:750}

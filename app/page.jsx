@@ -21,6 +21,11 @@ export default function Page(){
       <section id="conservatory" className="conservatory" data-state="front" aria-labelledby="site-title">
         <div className="poster" aria-hidden="true" />
         <div id="world" className="world" aria-hidden="true" />
+        <div className="studio-loader" aria-hidden="true">
+          <div className="loader-door"><i /><i /></div>
+          <p>Goutami K S</p>
+          <span>Loading the studio</span>
+        </div>
         <p className="entrance-sign" aria-hidden="true">UI/UX Portfolio</p>
         <div id="entry" className="entry">
           <h1 id="site-title" className="sr-only">Goutami K S · UI/UX portfolio</h1>

@@ -37,7 +37,11 @@ function initialize(){
   const doorPins=[...pins.querySelectorAll('[data-pin]')].map(el=>({
     el, station:station[el.dataset.pin], width:24+el.textContent.length*8,
   }))
-  const loader=new T.TextureLoader()
+  const loadingStarted=performance.now()
+  let texturesSettled=false
+  let introFinished=false
+  const textureManager=new T.LoadingManager(()=>{texturesSettled=true})
+  const loader=new T.TextureLoader(textureManager)
   const frontDoors={}
   const start={z:10.75,y:3.15}
   const hall={z:-2.2,y:1.72}
@@ -202,7 +206,6 @@ function initialize(){
       camera.updateProjectionMatrix()
     }).observe(mount)
     requestAnimationFrame(loop)
-    stage.dataset.render='3d'
   }
 
   function syncWelcome(){
@@ -328,9 +331,24 @@ function initialize(){
       updateDoorPins()
     }
     renderer.render(scene,camera)
+    if(texturesSettled&&!introFinished){
+      stage.dataset.render='3d'
+      finishIntro()
+    }
   }
 
-  try{setup()}catch{ mount.replaceChildren();renderer=null;stage.dataset.render='still' }
+  function finishIntro(){
+    if(introFinished)return
+    introFinished=true
+    setTimeout(()=>{stage.dataset.loading='done'},Math.max(0,550-(performance.now()-loadingStarted)))
+  }
+
+  try{setup()}catch{
+    mount.replaceChildren()
+    renderer=null
+    stage.dataset.render='still'
+    finishIntro()
+  }
   enter.addEventListener('click',event=>{event.preventDefault();if(renderer)open();else linkToRoom('work')})
   document.getElementById('back-front').onclick=()=>{
     if(animating)return
