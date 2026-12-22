@@ -38,9 +38,14 @@ function initialize(){
     el, station:station[el.dataset.pin], width:24+el.textContent.length*8,
   }))
   const loadingStarted=performance.now()
+  const showIntro=!document.getElementById('studio-loader').hidden
+  const percentage=document.getElementById('studio-loader-percent')
   let texturesSettled=false
   let introFinished=false
-  const textureManager=new T.LoadingManager(()=>{texturesSettled=true})
+  const textureManager=new T.LoadingManager(
+    ()=>{texturesSettled=true},
+    (_,loaded,total)=>{if(showIntro)percentage.textContent=`${Math.round(loaded/total*100)}%`},
+  )
   const loader=new T.TextureLoader(textureManager)
   const frontDoors={}
   const start={z:10.75,y:3.15}
@@ -340,7 +345,8 @@ function initialize(){
   function finishIntro(){
     if(introFinished)return
     introFinished=true
-    setTimeout(()=>{stage.dataset.loading='done'},Math.max(0,550-(performance.now()-loadingStarted)))
+    const remaining=showIntro?Math.max(160,980-(performance.now()-loadingStarted)):0
+    setTimeout(()=>{stage.dataset.loading='done'},remaining)
   }
 
   try{setup()}catch{

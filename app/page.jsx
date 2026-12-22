@@ -2,6 +2,15 @@ import Script from 'next/script'
 import SkillsExhibit from './skills-exhibit'
 
 const email='goutamiks2608@gmail.com'
+const showFirstVisitIntro=`
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !localStorage.getItem('goutami-paper-intro-seen')) {
+      document.getElementById('studio-loader').hidden = false;
+      localStorage.setItem('goutami-paper-intro-seen', '1');
+    }
+  } catch {}
+`
 const rooms=[
   {id:'about',name:'About',title:'Meet Goutami'},
   {id:'hobbies',name:'Hobbies',title:'Outside design'},
@@ -21,11 +30,15 @@ export default function Page(){
       <section id="conservatory" className="conservatory" data-state="front" aria-labelledby="site-title">
         <div className="poster" aria-hidden="true" />
         <div id="world" className="world" aria-hidden="true" />
-        <div className="studio-loader" aria-hidden="true">
-          <div className="loader-door"><i /><i /></div>
-          <p>Goutami K S</p>
-          <span>Loading the studio</span>
+        <div id="studio-loader" className="studio-loader" aria-hidden="true" hidden suppressHydrationWarning>
+          <div className="loader-paper loader-paper-left" />
+          <div className="loader-paper loader-paper-right" />
+          <div className="loader-caption">
+            <p id="studio-loader-percent">0%</p>
+            <span>Loading the studio</span>
+          </div>
         </div>
+        <script id="studio-intro-preference" dangerouslySetInnerHTML={{__html:showFirstVisitIntro}} />
         <p className="entrance-sign" aria-hidden="true">UI/UX Portfolio</p>
         <div id="entry" className="entry">
           <h1 id="site-title" className="sr-only">Goutami K S · UI/UX portfolio</h1>
