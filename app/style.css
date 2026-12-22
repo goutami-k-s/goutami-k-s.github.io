@@ -152,7 +152,7 @@ body{overflow:hidden}
 }
 .case-exhibit{padding:clamp(14px,2.7vw,30px)}
 .case-exhibit h2{font-size:clamp(32px,5.1vw,58px);line-height:.98;margin-bottom:14px}
-.case-wall{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(13px,2.5vw,25px)}
+.case-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2.5vw,25px)}
 .case-feature{min-width:0;overflow:hidden;border:1px solid #d9cbd4;border-radius:8px;background:#fffbf3}
 .room-notes .case-image{display:block;height:clamp(140px,33dvh,305px);padding:0;background:#f9edf1;border:0;border-radius:0}
 .room-notes .case-image:hover{background:#f5e6ee}
@@ -163,17 +163,23 @@ body{overflow:hidden}
 .case-copy p{margin-bottom:9px}
 .room-notes .case-secondary{background:transparent;color:#3a2d48;border-color:#97869a}
 .room-notes .case-secondary:hover{background:#f0e9f0}
-.case-reserve{display:grid;grid-template-rows:auto 1fr 1fr;gap:8px;min-width:0}
-.case-reserve p{color:#6b596f;font-size:12px;font-weight:720;margin:0}
-.case-empty{min-height:62px;border:1px dashed #c2b0bf;border-radius:7px;background:#f4eee5}
+.case-reserve{grid-column:1/-1;border-top:1px solid #ded3cc;padding-top:8px}
+.case-reserve p{color:#6b596f;font-size:12px;margin:0}
+.room-notes .rail-cover{display:grid;place-items:center;background:#e7eee0;color:#254133}
+.room-notes .rail-cover:hover{background:#dbe8d2}
+.rail-cover-art{display:grid;gap:clamp(5px,1.4vh,12px);width:min(91%,325px)}
+.rail-cover-label{font:400 clamp(15px,2.8vw,27px)/1 Georgia,serif;letter-spacing:-.045em}
+.rail-cover-coaches{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rail-cover-coaches>div{border:1px solid #9baa95;border-radius:7px;padding:6px 7px;background:#f8faf1;font-size:clamp(7px,1.15vw,11px);font-weight:680}
+.rail-cover-seats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:5px}
+.rail-cover-seats i{height:clamp(7px,2vh,20px);border-radius:2px;background:#e4e8df;border:1px solid #cad2c5}
+.rail-cover-split i:is(:nth-child(1),:nth-child(2),:nth-child(8),:nth-child(9)){background:#c69850;border-color:#9b7339}
+.rail-cover-together i:is(:nth-child(1),:nth-child(2),:nth-child(4),:nth-child(5)){background:#3c6b50;border-color:#2d523e}
 @media(max-width:580px){
   .room-notes[data-room="work"]{width:calc(100% - 27px);max-height:calc(100dvh - 113px)}
   .case-wall{grid-template-columns:1fr;gap:9px}
   .case-exhibit h2{margin-bottom:10px}
   .room-notes .case-image{height:clamp(108px,25dvh,180px)}
-  .case-reserve{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:5px}
-  .case-reserve p{grid-column:1 / -1}
-  .case-empty{min-height:34px}
 }
 .entrance-sign{
   position:absolute;top:clamp(24px,5dvh,49px);left:50%;transform:translateX(-50%);

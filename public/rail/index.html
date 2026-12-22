@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent IRCTC UX case study about comparing train berths for a family before booking.">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>Can We Travel Together? · Goutami K S</title>
+  <link rel="stylesheet" href="./rail.css">
+  <script src="./rail.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a href="/#projects">← Goutami’s studio</a>
+    <a href="#case-study">Read the case study ↓</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Independent IRCTC concept</p>
+        <h1 id="title">Can we travel<br> together?</h1>
+        <p class="intro">Two overnight trains. Twelve open berths on each. Which one has room for your family to stay together?</p>
+        <a class="primary" href="#demo">Compare the trains <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="ticket">
+        <p class="eyebrow">Sample journey</p>
+        <div class="route"><b>Shivamogga</b><span aria-hidden="true">→</span><b>Bengaluru</b></div>
+        <p>Four travellers · AC 3 Tier</p>
+        <div class="party">
+          <span><b>N</b> Nani</span><span><b>M</b> Mum</span><span><b>R</b> Riya</span><span><b>A</b> Arun</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="demo-heading">
+        <div><h2 id="demo-title">Compare the trains</h2><p>Choose what your family needs. The berth maps update as you go.</p></div>
+        <span class="sample">Sample availability</span>
+      </div>
+      <fieldset class="preferences">
+        <legend>What matters for this trip?</legend>
+        <label><input id="needs-lower" type="checkbox" checked><span><strong>Lower berth for Nani</strong><small>She can’t comfortably climb to an upper berth.</small></span></label>
+        <label><input id="needs-together" type="checkbox" checked><span><strong>All four in the same bay</strong><small>A bay is one section inside a coach.</small></span></label>
+      </fieldset>
+      <p id="comparison-summary" class="comparison-summary" aria-live="polite"></p>
+      <p class="legend"><span><i class="swatch swatch-plan"></i> Sample allocation</span><span><i class="swatch swatch-open"></i> Open berth</span><span><i class="swatch swatch-taken"></i> Taken</span></p>
+      <div id="train-options" class="train-grid"></div>
+      <noscript><p>Enable JavaScript to compare the sample berth layouts.</p></noscript>
+      <p class="prototype-note">Fictional services and availability. This concept doesn’t reserve berths. Availability may change before booking.</p>
+    </section>
+
+    <article class="case-study" id="case-study">
+      <header>
+        <p class="eyebrow">UX case study</p>
+        <h2>What does “12 available” actually tell you?</h2>
+        <p class="standfirst">If everyone can climb to any berth, twelve might be plenty. For four people travelling with Nani, the useful question is whether four of those berths work together.</p>
+      </header>
+      <div class="story-grid">
+        <section>
+          <h3>Where the decision gets hard</h3>
+          <p>Picture booking an overnight trip with someone who needs a lower berth. You compare the trains and see the same availability count. You still have to guess whether the lower berth and the other three are anywhere near each other.</p>
+          <p>IRCTC documents berth preferences and booking conditions, including a same-coach option. A coach can contain several bays. Indian Railways also publishes berth layouts and vacancies after chart preparation. This concept explores bringing a family’s needs into the comparison earlier.</p>
+          <p class="source-links"><a href="https://contents.irctc.co.in/en/NGET_JP_Userguide.pdf#page=5">IRCTC booking guide</a> <a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1566500&amp;lang=2&amp;reg=48">Railways vacancy charts</a></p>
+        </section>
+        <section>
+          <h3>Show what the family would have to give up</h3>
+          <p>A full seat picker would make people inspect every berth. Here, travellers tell the app what matters, and the map shows one example allocation that fits. The map stays visible when there’s no match. On Evening Express, it shows the split the family would have to accept to keep Nani’s lower berth.</p>
+          <p>Turn off <strong>All four in the same bay</strong> and both trains become options. The layout shows the consequence immediately. The family can decide whether leaving earlier is worth sitting apart.</p>
+        </section>
+        <section>
+          <h3>How I’d test it</h3>
+          <p>Ask people who have booked trains for family to choose between the same two trains, first with an availability count and then with the prototype. Give them a lower-berth requirement and ask where the four people would sit. Have them explain whether the displayed berths are already held.</p>
+          <p>Watch for two mistakes: treating “same coach” and “same bay” as the same thing, and taking the preview as a confirmed allocation. Either mistake would change how I label the comparison.</p>
+        </section>
+        <section>
+          <h3>What the prototype can show</h3>
+          <p>The sample maps respond to both requirements and assign four open berths in the illustrated coach. A production version would need availability for the passenger’s exact journey segment and permission to use it before payment. If that data is unavailable, the comparison would need to say so.</p>
+          <p>This is an independent concept with fictional inventory. Passenger testing for this study is planned.</p>
+        </section>
+      </div>
+      <a class="primary" href="#demo">Try the comparison again ↑</a>
+    </article>
+  </main>
+  <footer class="wrap"><a href="/#projects">← Back to projects</a><span>Goutami K S · UX portfolio</span></footer>
+</body>
+</html>

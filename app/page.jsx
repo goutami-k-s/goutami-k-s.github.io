@@ -71,10 +71,25 @@ export default function Page(){
                      <div className="work-actions"><a href="/denim/case-study.html">Read case study ↗</a><a className="case-secondary" href="/denim/Denim-fit.html">Try prototype ↗</a></div>
                    </div>
                  </article>
+                 <article className="case-feature">
+                   <a className="case-image rail-cover" href="/rail/" aria-label="Read the Can We Travel Together case study">
+                     <div className="rail-cover-art" aria-hidden="true">
+                       <div className="rail-cover-label">12 berths · Two trains</div>
+                       <div className="rail-cover-coaches">
+                         <div><span>Evening Express</span><div className="rail-cover-seats rail-cover-split"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
+                         <div><span>Night Express</span><div className="rail-cover-seats rail-cover-together"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
+                       </div>
+                     </div>
+                   </a>
+                   <div className="case-copy">
+                     <p className="case-category">Rail travel · UX case study</p>
+                     <h3>Can We Travel Together?</h3>
+                     <p>Compare two trains and find a lower berth near the rest of the family.</p>
+                     <div className="work-actions"><a href="/rail/">Read case study ↗</a><a className="case-secondary" href="/rail/#demo">Try prototype ↗</a></div>
+                   </div>
+                 </article>
                  <aside className="case-reserve" aria-label="Space for future case studies">
                    <p>More work to come</p>
-                   <div className="case-empty" aria-hidden="true" />
-                   <div className="case-empty" aria-hidden="true" />
                  </aside>
                </div>
              </div>:null}
