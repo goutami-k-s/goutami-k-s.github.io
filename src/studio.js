@@ -40,11 +40,13 @@ function initialize(){
   const loadingStarted=performance.now()
   const showIntro=!document.getElementById('studio-loader').hidden
   const percentage=document.getElementById('studio-loader-percent')
+  let loadedPercent=0
+  let displayedPercent=0
   let texturesSettled=false
   let introFinished=false
   const textureManager=new T.LoadingManager(
     ()=>{texturesSettled=true},
-    (_,loaded,total)=>{if(showIntro)percentage.textContent=`${Math.round(loaded/total*100)}%`},
+    (_,loaded,total)=>{loadedPercent=Math.round(loaded/total*100)},
   )
   const loader=new T.TextureLoader(textureManager)
   const frontDoors={}
@@ -316,6 +318,13 @@ function initialize(){
     requestAnimationFrame(loop)
     const delta=now-last;last=now
     if(!viewing)return
+    if(showIntro&&displayedPercent<loadedPercent){
+      const nextPercent=Math.min(loadedPercent,Math.floor((now-loadingStarted)/8))
+      if(nextPercent>displayedPercent){
+        displayedPercent=nextPercent
+        percentage.textContent=`${displayedPercent}%`
+      }
+    }
     if(greetStarted!==null){
       const progress=T.MathUtils.clamp((now-greetStarted)/waveDuration,0,1)
       wave?.at(progress)
