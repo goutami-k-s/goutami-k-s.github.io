@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denim Fit · Independent Myntra UX case study</title>
+<style>
+:root{--ink:#282538;--text:#454255;--pink:#a71948;--rose:#f9eaf0;--rule:#e8dfe5;--paper:#fffcfd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+header,main,footer{width:min(1100px,calc(100% - 36px));margin:auto}
+header{padding:22px 0;display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule)}
+a{color:var(--pink);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.04em}
+.hero{margin:42px 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(23px,5vw,64px);align-items:center}
+.hero img{width:100%;border-radius:12px;display:block}
+h1{font-size:clamp(44px,6.4vw,90px);line-height:.97;letter-spacing:-.068em;margin:12px 0 23px}
+h2{font-size:clamp(29px,4vw,47px);line-height:1.07;letter-spacing:-.045em;margin:0 0 20px}
+h3{font-size:21px;line-height:1.25;margin:0 0 8px}
+.kicker{font-weight:800;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--pink)}
+p{margin:0 0 15px;color:var(--text)}
+figure{margin:20px 0}figcaption{color:var(--text);font-size:14px;margin-top:9px}
+figure img{display:block;width:100%;border-radius:14px}
+.meta{display:grid;margin:0 0 50px;padding:20px;background:var(--rose);border-radius:12px;gap:16px;grid-template-columns:repeat(3,1fr)}
+dt{font-size:13px;font-weight:800}dd{margin:3px 0 0;color:var(--text);font-size:15px}
+.button{display:inline-block;background:var(--pink);color:white;padding:10px 15px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none}
+.chapter{padding:36px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px}
+.chapter p,.chapter li{max-width:74ch}
+.chapter ul,.chapter ol{padding-left:22px}li{margin-bottom:9px;color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{padding:16px;border:1px solid var(--rule);border-radius:9px}.card p{font-size:15px;margin:0}
+.card.chosen{background:var(--rose)}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:480px}
+th,td{border-bottom:1px solid var(--rule);padding:9px;text-align:left;vertical-align:top}
+blockquote{margin:24px 0;padding:14px 18px;border-left:3px solid var(--pink);background:var(--rose);font-weight:650}
+footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:14px;color:var(--text)}
+@media(max-width:750px){.hero,.chapter,.cards{grid-template-columns:1fr}.chapter{gap:5px}.hero{margin:24px 0}.meta{grid-template-columns:1fr;gap:10px}header{align-items:start}}
+@media print{body{background:white}header,main,footer{width:100%}.hero{margin:18px 0}.chapter{display:block;padding:15px 0}.meta,.card,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../#projects">← Selected work</a><a href="Denim-fit.html">Open the interactive prototype</a></header>
+<main>
+<section class="hero">
+  <div>
+    <p class="kicker">Independent Myntra concept</p>
+    <h1>Will these jeans fit like my favourite pair?</h1>
+    <p>Say you’ve found a pair of jeans on Myntra and you’re between two sizes. There’s a pair in your wardrobe that sits just right at the ankle. The first thing you want to know is whether the new jeans will sit in the same place.</p>
+    <a class="button" href="Denim-fit.html">Try it with sample measurements</a>
+  </div>
+  <img src="Dribbble-01-Cover.png" alt="Denim product photo with a sample result showing the new pair is three centimetres longer at the inside leg">
+</section>
+
+<dl class="meta">
+  <div><dt>Where it fits</dt><dd>On a jeans product page, beside the size chart</dd></div>
+  <div><dt>What’s built</dt><dd>A working prototype with two sample sizes</dd></div>
+  <div><dt>Where it stands</dt><dd>AI-assisted concept · shopper testing pending</dd></div>
+</dl>
+
+<section class="chapter"><div class="kicker">The question</div><div>
+<h2>What does a size chart tell you?</h2>
+<p>The Myntra listing used as a reference shows the waist size each pair is meant to fit, along with model measurements. That’s useful when you know your body measurements. If your question is how far the jeans will come down your leg, the pair you wear every week is a more familiar reference. <a href="https://www.myntra.com/jeans/sassafras/sassafras-women-blue-comfort-high-rise-light-fade-side-slit-stretchable-jeans/19202976/buy">View the reference listing</a></p>
+<p>That gave the concept a starting point. Could the size selector tell you how the new pair compares with the one you own? There’s a catch. You have to take out a tape measure first. The comparison has to answer a question you care about enough to make that worthwhile.</p>
+</div></section>
+
+<section class="chapter"><div class="kicker">The design</div><div>
+<h2>Start with the length</h2>
+<p>A clearer size chart would be a useful improvement on its own. A “buy size 28” recommendation would be quicker to read, but it would need enough information about the jeans and the shopper to earn that confidence. A side-by-side comparison gives the shopper the measurements and lets them make the call.</p>
+<p>The first version asks for the inside leg measurement. Lay a pair flat and measure from the crotch seam to the hem. If you’re also worried about the waist, you can measure straight across the waistband. That second measurement is optional. Someone who only cares about where the hem sits can skip it.</p>
+<figure><img src="Dribbble-02-Screens.png" alt="Three mobile screens show the fit comparison next to size selection, the measurement guide, and the results"><figcaption>The three screens cover choosing to compare, measuring a pair you own, and seeing how the sizes differ.</figcaption></figure>
+<p>With the sample pair, a 72 cm inside leg means size 28 would be <strong>3 cm longer</strong>. Tap size 30 and it changes to <strong>5 cm longer</strong>. Both measurements stay visible underneath, so you can see where the difference comes from.</p>
+</div></section>
+
+<section class="chapter"><div class="kicker">The test</div><div>
+<h2>Would you actually get out a tape measure?</h2>
+<p>That’s the part I’d test before adding anything else. I’d ask a few people who buy jeans online to bring a pair they wear often. I’d give them the same task on the original listing and the prototype: choose the size you’d buy if you wanted a similar length. I’d watch what they do before asking which experience they prefer.</p>
+<ul>
+<li>If someone measures along the outside of the leg, I’d try a close-up of where the tape starts and ends.</li>
+<li>If they read “3 cm longer” and ask “longer than what?”, I’d move “than your jeans” into the result itself.</li>
+<li>If they put the tape down and go back to the size chart, I’d ask what made the extra step feel unnecessary.</li>
+</ul>
+<p>Those are things to watch for in testing. The prototype hasn’t been tested with shoppers yet.</p>
+</div></section>
+
+<section class="chapter"><div class="kicker">The limits</div><div>
+<h2>Two measurements can only tell you so much</h2>
+<p>Two pairs can have the same waist width and still feel different because of stretch, rise or cut. This prototype uses made-up garment measurements to show how the comparison works. For a real version, sellers would need to measure each size the same way. If a seller hasn’t supplied a measurement, the comparison should say so.</p>
+<p>The first test would tell me whether the comparison belongs on the product page at all. If shoppers understand the differences but rarely finish measuring, I’d see whether the same idea works using a pair they’ve bought before.</p>
+</div></section>
+</main>
+<footer>Independent design concept. No affiliation with Myntra. The prototype and screens use sample data.</footer>
+</body>
+</html>
