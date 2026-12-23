@@ -237,3 +237,18 @@ body{overflow:hidden}
   .skills-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.skill-piece{animation:none}}
+
+.projects-index{width:min(1120px,100%);margin:auto;padding:32px clamp(16px,4vw,42px) 52px}
+.projects-index>a{font-weight:700}
+.projects-index .case-exhibit{padding:28px 0 0}
+.projects-index .case-exhibit h2{font:400 clamp(38px,6vw,68px)/1 Georgia,serif;letter-spacing:-.055em}
+.projects-index .case-wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+.projects-index .case-feature{display:flex;flex-direction:column}
+.projects-index .case-image,.room-notes .showtime-cover{display:block;aspect-ratio:4/3;height:auto;background:#f3e5e8}
+.projects-index .rail-cover{display:grid;place-items:center;background:#e7eee0;color:#254133}
+.projects-index .case-copy{display:flex;flex:1;flex-direction:column}
+.projects-index .work-actions{display:flex;flex-wrap:wrap;gap:9px 12px;margin-top:auto;font-size:.78rem;font-weight:700}
+.room-notes[data-room="work"] .case-wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+.room-notes[data-room="work"] .case-image{height:auto;aspect-ratio:4/3}
+@media(max-width:730px){.projects-index .case-wall,.room-notes[data-room="work"] .case-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.projects-index .case-wall,.room-notes[data-room="work"] .case-wall{grid-template-columns:1fr}}
