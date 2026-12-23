@@ -40,14 +40,8 @@ function initialize(){
   const loadingStarted=performance.now()
   const showIntro=!document.getElementById('studio-loader').hidden
   const percentage=document.getElementById('studio-loader-percent')
-  let loadedPercent=0
-  let displayedPercent=0
   let texturesSettled=false
-  let introFinished=false
-  const textureManager=new T.LoadingManager(
-    ()=>{texturesSettled=true},
-    (_,loaded,total)=>{loadedPercent=Math.round(loaded/total*100)},
-  )
+  const textureManager=new T.LoadingManager(()=>{texturesSettled=true})
   const loader=new T.TextureLoader(textureManager)
   const frontDoors={}
   const start={z:10.75,y:3.15}
@@ -318,13 +312,6 @@ function initialize(){
     requestAnimationFrame(loop)
     const delta=now-last;last=now
     if(!viewing)return
-    if(showIntro&&displayedPercent<loadedPercent){
-      const nextPercent=Math.min(loadedPercent,Math.floor((now-loadingStarted)/8))
-      if(nextPercent>displayedPercent){
-        displayedPercent=nextPercent
-        percentage.textContent=`${displayedPercent}%`
-      }
-    }
     if(greetStarted!==null){
       const progress=T.MathUtils.clamp((now-greetStarted)/waveDuration,0,1)
       wave?.at(progress)
@@ -345,25 +332,30 @@ function initialize(){
       updateDoorPins()
     }
     renderer.render(scene,camera)
-    if(texturesSettled&&!introFinished){
+    if(texturesSettled&&stage.dataset.render!=='3d'){
       stage.dataset.render='3d'
-      finishIntro()
     }
   }
 
-  function finishIntro(){
-    if(introFinished)return
-    introFinished=true
-    const remaining=showIntro?Math.max(160,980-(performance.now()-loadingStarted)):0
-    setTimeout(()=>{stage.dataset.loading='done'},remaining)
+  function animateIntro(now){
+    const elapsed=now-loadingStarted
+    const ready=texturesSettled||!renderer||elapsed>=6500
+    const progress=Math.max(0,Math.min(ready?100:92,Math.floor(elapsed/28)))
+    const label=`${progress}%`
+    if(percentage.textContent!==label)percentage.textContent=label
+    if(progress===100){
+      setTimeout(()=>{stage.dataset.loading='done'},240)
+    }else{
+      requestAnimationFrame(animateIntro)
+    }
   }
 
   try{setup()}catch{
     mount.replaceChildren()
     renderer=null
     stage.dataset.render='still'
-    finishIntro()
   }
+  if(showIntro)requestAnimationFrame(animateIntro)
   enter.addEventListener('click',event=>{event.preventDefault();if(renderer)open();else linkToRoom('work')})
   document.getElementById('back-front').onclick=()=>{
     if(animating)return

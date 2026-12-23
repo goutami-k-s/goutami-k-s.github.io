@@ -3,14 +3,10 @@ import SkillsExhibit from './skills-exhibit'
 import ProjectExhibit from './project-exhibit'
 
 const email='goutamiks2608@gmail.com'
-const showFirstVisitIntro=`
-  try {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        !localStorage.getItem('goutami-paper-intro-seen')) {
-      document.getElementById('studio-loader').hidden = false;
-      localStorage.setItem('goutami-paper-intro-seen', '1');
-    }
-  } catch {}
+const showStudioIntro=`
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.getElementById('studio-loader').hidden = false;
+  }
 `
 const rooms=[
   {id:'about',name:'About',title:'Meet Goutami'},
@@ -39,7 +35,7 @@ export default function Page(){
             <span>Loading the studio</span>
           </div>
         </div>
-        <script id="studio-intro-preference" dangerouslySetInnerHTML={{__html:showFirstVisitIntro}} />
+        <script id="studio-intro-preference" dangerouslySetInnerHTML={{__html:showStudioIntro}} />
         <p className="entrance-sign" aria-hidden="true">UI/UX Portfolio</p>
         <div id="entry" className="entry">
           <h1 id="site-title" className="sr-only">Goutami K S · UI/UX portfolio</h1>

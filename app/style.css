@@ -9,7 +9,7 @@ a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;curs
 .world canvas{display:block;width:100%;height:100%;touch-action:none}
 .studio-loader{
   position:absolute;inset:0;z-index:6;display:grid;place-items:center;
-  color:#2d3045;pointer-events:none;animation:loader-timeout 0s 8s forwards;
+  color:#2d3045;animation:loader-timeout 0s 8s forwards;
 }
 .loader-paper{
   position:absolute;inset:0;
